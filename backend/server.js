@@ -19,6 +19,7 @@ const { Server } = require('socket.io');
 const server = http.createServer(app);
 const checkDBConnection = require('./middleWare/checkDBConnnection');
 const app1 = require('./apps/app1/index');
+const app2 = require('./apps/app2/index');
 // const app2 = require('./apps/app2/index');
 // const app3 = require('./apps/app3/index');
 // const UserRouter = require('./Route/useRoute')
@@ -51,6 +52,7 @@ app.use(checkDBConnection);
 
 
 app.use('/app1', app1);
+app.use('/app2', app2);
 // app.use('/new',requireAuth, app2);
 // app.use('/changedrawing',
 //     requireAuth
