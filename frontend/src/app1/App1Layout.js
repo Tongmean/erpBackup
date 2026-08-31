@@ -19,7 +19,10 @@ export default function App1Layout() {
   const handleRefresh = () => {
     window.location.reload();
   };
-
+  const handleGoHome = () => {
+    // Change this path to match your actual "Back up erp" route
+    navigate("/home"); 
+  };
   const handleLogout = () => {
     localStorage.clear(); // or remove token only
     navigate("/login");
@@ -101,6 +104,12 @@ export default function App1Layout() {
             <span>
               <UserOutlined /> Admin
             </span>
+            <Button
+              icon={<HomeOutlined />}
+              onClick={handleGoHome}
+            >
+              Home
+            </Button>
 
             <Button
               icon={<ReloadOutlined />}

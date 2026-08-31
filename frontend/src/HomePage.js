@@ -31,7 +31,24 @@ export default function HomePage() {
         />
       ),
       color: "#1677ff",
-      path: "/app1/home",
+      path: "/app1/mat",
+      status: "Available",
+      disabled: false,
+    },
+    {
+      key: "app2",
+      title: "Master Module",
+      description:
+        "",
+      icon: (
+        <img
+          src="https://www.compact-brake.com/images/product/brakepads_NOLOGO.png"
+          alt="Disc Brake Pad"
+          style={{ width: 60, height: 60 }}
+        />
+      ),
+      color: "#1677ff",
+      path: "/app3/entity",
       status: "Available",
       disabled: false,
     },

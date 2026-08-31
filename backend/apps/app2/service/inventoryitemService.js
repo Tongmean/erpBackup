@@ -83,20 +83,21 @@ const getAllinventoryItem = async () => {
             WHERE 
                 inv.inv_date >= date_trunc('year', CURRENT_DATE) - INTERVAL '1 year'
                 AND (inv.inv_inventoryuserid LIKE '%DU%' OR inv.inv_inventoryuserid LIKE '%MR%')
-            ORDER BY inv.inv_date DESC
+            LIMIT 100000
 
         `
         const result= (await dbconnect.query(mysql)).rows;
-        const resultJoinunitmatprefix = leftJoin(result, matUnitPrefixes, 'matunitprefix', 'matunitprefix');
-        const resultJoininventoryprefix = leftJoin(resultJoinunitmatprefix, inventoryPrefixes, 'inventoryprefix', 'code');
+        // const resultJoinunitmatprefix = leftJoin(result, matUnitPrefixes, 'matunitprefix', 'matunitprefix');
+        // const resultJoininventoryprefix = leftJoin(resultJoinunitmatprefix, inventoryPrefixes, 'inventoryprefix', 'code');
 
         // console.log('resultMat', resultMat)
         // console.log('resultMatcatAndunit', resultMatcatAndunit[0])
         // console.log('resultJoinprefix', resultJoinprefix)
         // console.log('matUnitPrefixes', matUnitPrefixes)
         // console.log('result', result[0])
-        return resultJoininventoryprefix
+        return result
 }
+
 
 
 
